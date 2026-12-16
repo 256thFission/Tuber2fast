@@ -2,6 +2,28 @@
 
 An iPad notebook canvas targeting GoodNotes parity.
 
+## Start here
+
+Phillip handed this repository over in December 2026. What you need to know first:
+
+- **`main` is the code.** Nothing current lives anywhere else. Every older branch
+  (118 of them: finished work units, the July prototype, abandoned
+  experiments) was deleted from GitHub after it was tagged `archive/<branch>` at
+  its last commit. `git tag -l 'archive/*'` lists them, and
+  `git switch -c <name> archive/<name>` brings one back.
+- **`main` is protected.** A change lands by pull request, with a green
+  `build-and-test` and one approving review, and the rule binds admins too.
+- **Ink is judged on an iPad, not in CI.** The simulator has no Pencil. The
+  checks still owed by hand are in [`Docs/Unproven.md`](Docs/Unproven.md),
+  under **Owed by the clean-slate fix phase**, each with the exact steps to
+  perform.
+- **What's open:** [`Docs/Queue.md`](Docs/Queue.md) is Phillip's map, and
+  `grep -rn "KNOWN DEFECT" Modules/ TuberNotesApp/` lists the defects
+  recorded at their own sites.
+
+Then set up as below, and read `AGENTS.md` and `Docs/Contract.md` before
+changing application code.
+
 ## Setup
 
 You need Xcode 26 or newer and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
@@ -48,9 +70,9 @@ It renders no verdict about your branch, deliberately. Ink is judged by a human.
 
 ## CI decides when work is done
 
-Phillip pushes to `main`, and CI builds the app and runs the tests on a
-pinned simulator. Green on the pushed commit, and the item is done. There are
-no pull requests.
+Work reaches `main` by pull request. CI builds the app and runs the tests on
+a pinned simulator, and a pull request merges once `build-and-test` is green
+and one reviewer has approved.
 
 Run the same thing locally before you push:
 
